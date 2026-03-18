@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controller</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 100dvh;
+        background: #1a1a2e;
+        font-family: Arial, sans-serif;
+        touch-action: none;
+      }
+
+      .dpad-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        gap: 4px;
+        width: 80vw;
+        aspect-ratio: 1;
+        padding: 20px;
+      }
+
+      .dpad-btn {
+        background: linear-gradient(145deg, #2a2a3e, #1f1f2e);
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 32px;
+        transition: all 0.1s;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      .dpad-btn:active {
+        transform: scale(0.95);
+        background: linear-gradient(145deg, #3d5a80, #2e4a6b);
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+      }
+
+      .left { grid-column: 2; grid-row: 1; }
+      .down { grid-column: 1; grid-row: 2; }
+      .up { grid-column: 3; grid-row: 2; }
+      .right { grid-column: 2; grid-row: 3; }
+      .center {
+        grid-column: 2;
+        grid-row: 2;
+        background: #16213e;
+        cursor: default;
+        box-shadow: inset 0 2px 6px rgba(0,0,0,0.5);
+      }
+
+      .action-buttons-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: 4px;
+        width: 80vw;
+        aspect-ratio: 1;
+        padding: 20px;
+      }
+
+      .action-btn {
+        background: linear-gradient(145deg, #2a2a3e, #1f1f2e);
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 32px;
+        transition: all 0.1s;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        user-select: none;
+        -webkit-user-select: none;
+        writing-mode: vertical-rl;
+      }
+
+      .action-btn:active {
+        transform: scale(0.95);
+        background: linear-gradient(145deg, #3d5a80, #2e4a6b);
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+      }
+
+      .a-btn { grid-column: 2; grid-row: 2; }
+      .b-btn { grid-column: 1; grid-row: 1; }
+    </style>
+</head>
+<body>
+<div class="dpad-container">
+    <button class="dpad-btn left" data-btn_label="left">▲</button>
+    <button class="dpad-btn down" data-btn_label="down">◄</button>
+    <div class="dpad-btn center"></div>
+    <button class="dpad-btn up" data-btn_label="up">►</button>
+    <button class="dpad-btn right" data-btn_label="right">▼</button>
+</div>
+
+<div class="action-buttons-container">
+    <button class="action-btn a-btn" data-btn_label="a">A</button>
+    <button class="action-btn b-btn" data-btn_label="b">B</button>
+</div>
+<script src="../src/controller.ts" type="module"></script>
+</body>
+</html>
